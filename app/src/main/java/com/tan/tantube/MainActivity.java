@@ -127,6 +127,23 @@ public class MainActivity extends Activity {
 
     // Cố ý KHÔNG gọi web.onPause()/pauseTimers() để video tiếp tục phát nền.
 
+    /** Ghi cookie đăng nhập xuống bộ nhớ ngay, tránh mất đăng nhập khi máy tắt app. */
+    private void saveCookies() {
+        CookieManager.getInstance().flush();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        saveCookies(); // vẫn KHÔNG gọi web.onPause() để phát nền
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        saveCookies();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -136,6 +153,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        saveCookies();
         if (current.get() == this) SleepTimer.clear();
         PlaybackService.stop(this);
         if (web != null) {
@@ -367,6 +385,7 @@ public class MainActivity extends Activity {
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
+            saveCookies();
             view.evaluateJavascript(injectJs, null); // script tự bỏ qua nếu đã chạy
         }
     }
