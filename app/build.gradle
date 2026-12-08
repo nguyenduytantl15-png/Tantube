@@ -10,6 +10,7 @@ android {
         applicationId "com.tan.tantube"
         minSdk 24
         targetSdk 34
+        // Số phiên bản tự tăng theo lần build trên GitHub -> cài đè được, không mất đăng nhập
         versionCode((project.findProperty('vc') ?: '1') as int)
         versionName "1." + (project.findProperty('vc') ?: '0')
     }
